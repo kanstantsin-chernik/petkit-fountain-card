@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+# private deploy settings (see deploy.example.json)
+deploy.json
+# local-only assets deploy.sh copies next to the card (e.g. a product photo for `image:`); never committed
+assets/local/
+# test run artifacts (README screenshots live in docs/screenshots/)
+test/screenshots/

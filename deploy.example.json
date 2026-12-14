@@ -1,0 +1,14 @@
+{
+  "_comment": "Copy to deploy.json (git-ignored) and fill in. ssh_target is where ./deploy.sh connects; if Home Assistant is one more hop away (e.g. a HAOS VM behind a host), fill in 'hop', otherwise set it to null.",
+  "ssh_target": "user@ha-host.example",
+  "hop": {
+    "target": "root@10.0.0.2",
+    "identity_file": "/path/on/ssh_target/to/key",
+    "sudo": true
+  },
+  "config_dir": "/config",
+  "card_dir": "www/petkit-fountain-card",
+  "url_path": "/local/petkit-fountain-card/petkit-fountain-card.js",
+  "ha_url": "http://10.0.0.2:8123",
+  "restart_with_ha_cli": true
+}

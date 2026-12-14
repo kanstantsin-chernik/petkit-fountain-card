@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>open-petkit-fountain-card test harness</title>
+<style>
+  /* Approximations of Home Assistant's default theme variables. */
+  body { margin:0; font-family: Roboto, system-ui, sans-serif; padding:8px;
+    --primary-color:#03a9f4; --text-primary-color:#fff; --primary-text-color:#212121; --secondary-text-color:#727272;
+    --card-background-color:#fff; --divider-color:rgba(0,0,0,.12); --error-color:#db4437; --warning-color:#ffa600;
+    --success-color:#43a047; --ha-card-border-radius:12px; background:#fafafa; color:var(--primary-text-color); }
+  body.dark { --primary-text-color:#e1e1e1; --secondary-text-color:#9b9b9b; --card-background-color:#1c1c1c;
+    --divider-color:rgba(225,225,225,.12); background:#111; }
+  #wrap { max-width: 520px; margin: 0 auto; }
+  #log { font: 12px monospace; white-space: pre-wrap; color: var(--secondary-text-color); margin-top: 8px; }
+</style>
+</head>
+<body>
+<div id="wrap"><open-petkit-fountain-card id="card"></open-petkit-fountain-card></div>
+<div id="log"></div>
+<script type="module">
+  // Pin the clock to 15:00 local time today, so "today" counts and screenshots don't depend on when the tests run.
+  const RealDate = Date;
+  const pin = new RealDate(); pin.setHours(15, 0, 0, 0);
+  const OFFSET = pin.getTime() - RealDate.now();
+  window.Date = class extends RealDate {
+    constructor(...a) { if (a.length) super(...a); else super(RealDate.now() + OFFSET); }
+    static now() { return RealDate.now() + OFFSET; }
+  };
+
+  // Minimal stubs for HA's own elements. ha-icon draws the real MDI glyph from test/mdi-icons.js
+  // (a dot, marked data-missing, for an icon that is not vendored there).
+  // ha-card lives in the card's shadow root, so it styles itself like HA's does.
+  import { MDI } from './mdi-icons.js';
+  customElements.define('ha-card', class extends HTMLElement {
+    connectedCallback() {
+      Object.assign(this.style, { display: 'block', background: 'var(--card-background-color)', borderRadius: 'var(--ha-card-border-radius)',
+        boxShadow: '0 2px 2px rgba(0,0,0,.14), 0 1px 5px rgba(0,0,0,.12)' });
+    }
+  });
+  customElements.define('ha-icon', class extends HTMLElement {
+    static get observedAttributes() { return ['icon']; }
+    connectedCallback() { this._draw(); }
+    attributeChangedCallback() { if (this.shadowRoot) this._draw(); }
+    _draw() {
+      const root = this.shadowRoot || this.attachShadow({ mode: 'open' });
+      const d = MDI[(this.getAttribute('icon') || '').replace(/^mdi:/, '')];
+      this.toggleAttribute('data-missing', !d);
+      root.innerHTML = '<style>:host{display:inline-flex;width:var(--mdc-icon-size,24px);height:var(--mdc-icon-size,24px)}svg{width:100%;height:100%}</style>'
+        + (d ? `<svg viewBox="0 0 24 24"><path fill="currentColor" d="${d}"/></svg>`
+          : '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7" fill="currentColor" opacity=".55"/></svg>');
+    }
+  });
+
+  const q = new URLSearchParams(location.search);
+  if (q.get('theme') === 'dark') document.body.classList.add('dark');
+  const fixture = await (await fetch('fixture.json')).json();
+  const NOW = Date.now();
+  // '@HH:MM' -> next local occurrence, '@-N' -> N minutes ago, '@+N' -> in N minutes
+  const when = (v) => {
+    if (typeof v !== 'string' || !v.startsWith('@')) return v;
+    if (v.startsWith('@-')) return new Date(NOW - Number(v.slice(2)) * 60e3).toISOString();
+    if (v.startsWith('@+')) return new Date(NOW + Number(v.slice(2)) * 60e3).toISOString();
+    const [hh, mm] = v.slice(1).split(':').map(Number);
+    const d = new Date(NOW); d.setHours(hh, mm, 0, 0); if (d.getTime() < NOW) d.setDate(d.getDate() + 1);
+    return d.toISOString();
+  };
+  const epoch = (v) => (typeof v === 'string' && v.startsWith('@') ? Math.round(Date.parse(when(v)) / 1000) : v);
+  const states = {};
+  const iso = new Date(NOW - 5 * 60e3).toISOString();
+  for (const [eid, so] of Object.entries(fixture.states)) {
+    const attributes = structuredClone(so.attributes);
+    if ('timestamp' in attributes) attributes.timestamp = epoch(attributes.timestamp);
+    if (Array.isArray(attributes.events)) attributes.events.forEach((e) => (e.timestamp = epoch(e.timestamp)));
+    states[eid] = { ...so, state: when(so.state), last_changed: iso, last_updated: iso, attributes };
+  }
+  const entities = structuredClone(fixture.entities);
+  const devices = structuredClone(fixture.devices);
+  const P = 'cat_fountain';
+  const set = (eid, state, attrs = {}) => {
+    const t = new Date().toISOString();
+    states[eid] = { ...(states[eid] || { entity_id: eid, attributes: {} }), state, last_changed: t, last_updated: t, attributes: { ...(states[eid]?.attributes || {}), ...attrs } };
+  };
+  const drop = (...ids) => ids.forEach((e) => { delete states[e]; delete entities[e]; });
+  const add = (eid, tk, state, attributes = {}) => {
+    entities[eid] = { entity_id: eid, device_id: fixture.device_id, platform: 'petkit', translation_key: tk };
+    states[eid] = { entity_id: eid, state, attributes, last_changed: iso, last_updated: iso };
+  };
+
+  // Variants exercise states the default fixture doesn't show.
+  const variant = new Set((q.get('variant') || '').split(',').filter(Boolean));
+  if (variant.has('refilling')) { set(`binary_sensor.${P}_adding_water`, 'on'); set(`button.${P}_drain`, 'unavailable'); set(`button.${P}_refill`, 'unavailable'); }
+  if (variant.has('drawerfull')) { set(`binary_sensor.${P}_waste_tank_full`, 'on'); set(`sensor.${P}_clean_water_tank_state`, 'low'); set(`binary_sensor.${P}_clean_water_tank_low`, 'on'); set(`binary_sensor.${P}_recirculation_tray_low`, 'on'); }
+  if (variant.has('waterempty')) { set(`sensor.${P}_clean_water_tank_state`, 'empty'); set(`binary_sensor.${P}_clean_water_tank_empty`, 'on'); }
+  if (variant.has('nodrawer')) set(`binary_sensor.${P}_waste_tank_installed`, 'off');
+  if (variant.has('filterlow')) set(`sensor.${P}_filter_left_days`, '2');
+  if (variant.has('flowoff')) { set(`select.${P}_flow`, 'Do not flow'); set(`binary_sensor.${P}_pump`, 'off'); }
+  if (variant.has('offline')) {
+    set(`sensor.${P}_device_status`, 'offline');
+    for (const e of Object.keys(states)) if (/^(button|switch|select|number)\./.test(e) && e.includes(P)) set(e, 'unavailable');
+  }
+  if (variant.has('allunavail')) for (const e of Object.keys(states)) if (e.includes(P)) set(e, 'unavailable');
+  if (variant.has('missing')) {
+    // an older firmware / other model: no buttons, no tank sensors, no camera entities
+    drop(`button.${P}_drain`, `button.${P}_reset_filter`, `sensor.${P}_clean_water_tank_state`, `binary_sensor.${P}_clean_water_tank_low`,
+      `binary_sensor.${P}_clean_water_tank_empty`, `binary_sensor.${P}_clean_water_tank_installed`, `sensor.${P}_raw_drink_data`,
+      `sensor.${P}_last_pet_to_drink`, `switch.${P}_night_vision`, `number.${P}_sleep_time`, `select.${P}_auto_drain_and_flush`,
+      `sensor.${P}_rssi`, `sensor.${P}_next_flush`, `sensor.${P}_next_water_change`, `binary_sensor.${P}_pump`);
+    set(`sensor.${P}_filter_left_days`, 'unavailable');
+  }
+  if (variant.has('levels')) {
+    // other models: level and filter percentages, a power switch, water quality and last cleaning
+    add(`sensor.${P}_clean_water_tank_level`, 'clean_water_tank_level', '64', { unit_of_measurement: '%' });
+    add(`sensor.${P}_waste_tank_level`, 'waste_tank_level', '85', { unit_of_measurement: '%' });
+    add(`sensor.${P}_filter_percent`, 'filter_percent', '73', { unit_of_measurement: '%' });
+    add(`switch.${P}_power`, 'power', 'on');
+    add(`sensor.${P}_tds`, 'tds', '42', { unit_of_measurement: 'ppm' });
+    add(`sensor.${P}_last_clean`, 'last_clean', new Date(NOW - 3 * 86400e3).toISOString(), { device_class: 'timestamp' });
+    add(`sensor.${P}_battery`, 'battery', '88', { unit_of_measurement: '%' });
+  }
+  if (variant.has('nocam')) drop(`camera.${P}`, `image.${P}_last_drink_event`, `image.${P}_last_pet_detect_event`);
+  if (variant.has('camonly')) drop(`image.${P}_last_drink_event`, `image.${P}_last_pet_detect_event`);
+  if (variant.has('camna')) set(`camera.${P}`, 'unavailable');
+  if (variant.has('empty')) for (const e of Object.keys(entities)) if (entities[e].device_id === fixture.device_id) drop(e);
+
+  const calls = (window.__calls = []);
+  const ws = (window.__ws = []);
+  const log = document.getElementById('log');
+  const tr = fixture.translations || {};
+  const hist = fixture.history || {};
+  const hass = {
+    states, entities, devices,
+    language: 'en',
+    locale: { language: 'en' },
+    config: { unit_system: { length: 'km' } },
+    themes: { darkMode: document.body.classList.contains('dark') },
+    user: { is_admin: true, name: 'test' },
+    services: { button: { press: {} }, select: { select_option: {} }, number: { set_value: {} }, switch: { turn_on: {}, turn_off: {} } },
+    hassUrl: (p) => p,
+    formatEntityState(so, state) {
+      const st = state ?? so.state;
+      if (st === 'unavailable') return 'Unavailable';
+      if (st === 'unknown') return 'Unknown';
+      const e = entities[so.entity_id];
+      const t = e?.translation_key && tr[`${so.entity_id.split('.')[0]}.${e.translation_key}`]?.[st];
+      if (t) return t;
+      const u = so.attributes?.unit_of_measurement;
+      if (state === undefined && u && !isNaN(Number(st))) return `${st} ${u}`;
+      return st;
+    },
+    callService(domain, service, data) {
+      calls.push({ domain, service, data });
+      log.textContent = calls.map((c) => `${c.domain}.${c.service} ${JSON.stringify(c.data)}`).join('\n');
+      setTimeout(() => simulate(domain, service, data), 30);
+      return Promise.resolve();
+    },
+    async callWS(msg) {
+      ws.push(msg);
+      if (q.get('ws') === 'fail') throw new Error('history unavailable (test)');
+      if (msg.type !== 'history/history_during_period') throw new Error(`unexpected ${msg.type}`);
+      const start = Date.parse(msg.start_time) / 1000;
+      const out = {};
+      for (const eid of msg.entity_ids) {
+        const rows = (hist[eid] || []).map(([m, s]) => ({ s, lu: (NOW - m * 60e3) / 1000 })).sort((a, b) => a.lu - b.lu);
+        const before = rows.filter((r) => r.lu < start).pop();
+        const inside = rows.filter((r) => r.lu >= start);
+        out[eid] = [...(before ? [{ s: before.s, lu: start }] : []), ...inside];
+        if (!out[eid].length && states[eid]) out[eid] = [{ s: states[eid].state, lu: start }];
+      }
+      return out;
+    },
+  };
+  if (variant.has('nows')) delete hass.callWS;
+  function simulate(domain, service, data) {
+    const eid = data.entity_id;
+    if (domain === 'select' && service === 'select_option') set(eid, data.option);
+    if (domain === 'number' && service === 'set_value') set(eid, String(data.value));
+    if (domain === 'switch') set(eid, service === 'turn_on' ? 'on' : 'off');
+    if (domain === 'button' && eid.endsWith('_reset_filter')) set(`sensor.${P}_filter_left_days`, '30');
+    card.hass = { ...hass, states: { ...states } };
+  }
+  // ?helpers=1: a stand-in for HA's card helpers, so the live camera path can be tested
+  if (q.get('helpers')) {
+    customElements.define('stub-picture-entity-card', class extends HTMLElement {
+      setConfig(c) { this.config = c; this.textContent = `live view of ${c.entity}`; }
+      connectedCallback() { Object.assign(this.style, { display: 'grid', placeItems: 'center', background: '#263238', color: '#fff', font: '12px monospace' }); }
+    });
+    window.loadCardHelpers = async () => ({ createCardElement(c) { const el = document.createElement('stub-picture-entity-card'); el.setConfig(c); return el; } });
+  }
+  window.__more = [];
+  document.addEventListener('hass-more-info', (e) => window.__more.push(e.detail.entityId));
+  window.__drop = (...ids) => { drop(...ids); card.hass = { ...hass, states: { ...states }, entities: { ...entities } }; };
+  window.__hass = hass;
+  window.__push = (eid, state, attrs) => { set(eid, state, attrs); card.hass = { ...hass, states: { ...states } }; };
+
+  await import('../petkit-fountain-card.js');
+  const card = document.getElementById('card');
+  const cfg = { device_id: fixture.device_id };
+  if (q.get('cfg') === 'override') {
+    cfg.title = 'Hallway fountain';
+    cfg.entities = { filter_days: `sensor.${P}_average_drink_time` };
+    cfg.filter_days = 60;
+  }
+  if (q.get('cfg') === 'bad') cfg.device_id = 'no-such-device';
+  if (q.get('image')) cfg.image = q.get('image');
+  card.setConfig(cfg);
+  card.hass = hass;
+  window.__ready = true;
+</script>
+</body>
+</html>

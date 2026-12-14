@@ -1,0 +1,2768 @@
+{
+ "note": "Synthetic test fixture. Entity ids, translation keys and attribute shapes follow the petkit custom integration (v1.30) for an Eversweet Ultra AI (W7H); the fountain, pets, ids, serial and every value are made up. Times: '@HH:MM' = next local occurrence, '@-N' = N minutes ago, '@+N' = in N minutes; the harness pins the clock to 15:00 local time. History is [minutes ago, state].",
+ "device_id": "dev000000000000000000000fountain",
+ "devices": {
+  "dev000000000000000000000fountain": {
+   "id": "dev000000000000000000000fountain",
+   "name": "EVERSWEET ULTRA AI",
+   "name_by_user": "Cat fountain",
+   "manufacturer": "Petkit",
+   "model": "Eversweet Ultra Ai",
+   "model_id": "W7H",
+   "serial_number": "W7H0000000001",
+   "sw_version": "123",
+   "hw_version": "1",
+   "config_entries": [
+    "01FAKECONFIGENTRY0000000000"
+   ]
+  },
+  "dev000000000000000000000000other": {
+   "id": "dev000000000000000000000000other",
+   "name": "Acme scale",
+   "manufacturer": "Acme",
+   "model": "Scale",
+   "config_entries": [
+    "01OTHERENTRY"
+   ]
+  }
+ },
+ "entities": {
+  "sensor.cat_fountain_device_status": {
+   "entity_id": "sensor.cat_fountain_device_status",
+   "device_id": "dev000000000000000000000fountain",
+   "platform": "petkit",
+   "translation_key": "device_status",
+   "entity_category": "diagnostic"
+  },
+  "sensor.cat_fountain_rssi": {
+   "entity_id": "sensor.cat_fountain_rssi",
+   "device_id": "dev000000000000000000000fountain",
+   "platform": "petkit",
+   "translation_key": "rssi",
+   "entity_category": "diagnostic"
+  },
+  "sensor.cat_fountain_error": {
+   "entity_id": "sensor.cat_fountain_error",
+   "device_id": "dev000000000000000000000fountain",
+   "platform": "petkit",
+   "translation_key": "error_message",
+   "entity_category": "diagnostic"
+  },
+  "sensor.cat_fountain_care_remaining_days": {
+   "entity_id": "sensor.cat_fountain_care_remaining_days",
+   "device_id": "dev000000000000000000000fountain",
+   "platform": "petkit",
+   "translation_key": "end_date_care_plus_subscription",
+   "entity_category": "diagnostic"
+  },
+  "sensor.cat_fountain_drink_times": {
+   "entity_id": "sensor.cat_fountain_drink_times",
+   "device_id": "dev000000000000000000000fountain",
+   "platform": "petkit",
+   "translation_key": "drink_times"
+  },
+  "sensor.cat_fountain_last_pet_to_drink": {
+   "entity_id": "sensor.cat_fountain_last_pet_to_drink",
+   "device_id": "dev000000000000000000000fountain",
+   "platform": "petkit",
+   "translation_key": "last_drink_pet"
+  },
+  "sensor.cat_fountain_raw_drink_data": {
+   "entity_id": "sensor.cat_fountain_raw_drink_data",
+   "device_id": "dev000000000000000000000fountain",
+   "platform": "petkit",
+   "translation_key": "raw_drink_data",
+   "entity_category": "diagnostic"
+  },
+  "sensor.cat_fountain_filter_left_days": {
+   "entity_id": "sensor.cat_fountain_filter_left_days",
+   "device_id": "dev000000000000000000000fountain",
+   "platform": "petkit",
+   "translation_key": "filter_left_days"
+  },
+  "sensor.cat_fountain_clean_water_tank_state": {
+   "entity_id": "sensor.cat_fountain_clean_water_tank_state",
+   "device_id": "dev000000000000000000000fountain",
+   "platform": "petkit",
+   "translation_key": "clean_water_tank_state",
+   "entity_category": "diagnostic"
+  },
+  "sensor.cat_fountain_drink_count": {
+   "entity_id": "sensor.cat_fountain_drink_count",
+   "device_id": "dev000000000000000000000fountain",
+   "platform": "petkit",
+   "translation_key": "drink_count"
+  },
+  "sensor.cat_fountain_average_drink_time": {
+   "entity_id": "sensor.cat_fountain_average_drink_time",
+   "device_id": "dev000000000000000000000fountain",
+   "platform": "petkit",
+   "translation_key": "drink_time_avg"
+  },
+  "sensor.cat_fountain_next_flush": {
+   "entity_id": "sensor.cat_fountain_next_flush",
+   "device_id": "dev000000000000000000000fountain",
+   "platform": "petkit",
+   "translation_key": "next_flush_time"
+  },
+  "sensor.cat_fountain_next_water_change": {
+   "entity_id": "sensor.cat_fountain_next_water_change",
+   "device_id": "dev000000000000000000000fountain",
+   "platform": "petkit",
+   "translation_key": "next_water_change_time"
+  },
+  "binary_sensor.cat_fountain_care_subscription": {
+   "entity_id": "binary_sensor.cat_fountain_care_subscription",
+   "device_id": "dev000000000000000000000fountain",
+   "platform": "petkit",
+   "translation_key": "care_plus_subscription",
+   "entity_category": "diagnostic"
+  },
+  "binary_sensor.cat_fountain_pump": {
+   "entity_id": "binary_sensor.cat_fountain_pump",
+   "device_id": "dev000000000000000000000fountain",
+   "platform": "petkit",
+   "translation_key": "pump_running"
+  },
+  "binary_sensor.cat_fountain_water_pump_running": {
+   "entity_id": "binary_sensor.cat_fountain_water_pump_running",
+   "device_id": "dev000000000000000000000fountain",
+   "platform": "petkit",
+   "translation_key": "water_pump_running"
+  },
+  "binary_sensor.cat_fountain_clean_water_tank_low": {
+   "entity_id": "binary_sensor.cat_fountain_clean_water_tank_low",
+   "device_id": "dev000000000000000000000fountain",
+   "platform": "petkit",
+   "translation_key": "clean_water_tank_low"
+  },
+  "binary_sensor.cat_fountain_clean_water_tank_empty": {
+   "entity_id": "binary_sensor.cat_fountain_clean_water_tank_empty",
+   "device_id": "dev000000000000000000000fountain",
+   "platform": "petkit",
+   "translation_key": "clean_water_tank_empty"
+  },
+  "binary_sensor.cat_fountain_waste_tank_full": {
+   "entity_id": "binary_sensor.cat_fountain_waste_tank_full",
+   "device_id": "dev000000000000000000000fountain",
+   "platform": "petkit",
+   "translation_key": "waste_tank_full"
+  },
+  "binary_sensor.cat_fountain_adding_water": {
+   "entity_id": "binary_sensor.cat_fountain_adding_water",
+   "device_id": "dev000000000000000000000fountain",
+   "platform": "petkit",
+   "translation_key": "add_water_state"
+  },
+  "binary_sensor.cat_fountain_flushing": {
+   "entity_id": "binary_sensor.cat_fountain_flushing",
+   "device_id": "dev000000000000000000000fountain",
+   "platform": "petkit",
+   "translation_key": "flush_state"
+  },
+  "binary_sensor.cat_fountain_disinfecting": {
+   "entity_id": "binary_sensor.cat_fountain_disinfecting",
+   "device_id": "dev000000000000000000000fountain",
+   "platform": "petkit",
+   "translation_key": "disinfect_state"
+  },
+  "binary_sensor.cat_fountain_recirculation_tray_low": {
+   "entity_id": "binary_sensor.cat_fountain_recirculation_tray_low",
+   "device_id": "dev000000000000000000000fountain",
+   "platform": "petkit",
+   "translation_key": "recirculation_tray_low"
+  },
+  "binary_sensor.cat_fountain_heater_installed": {
+   "entity_id": "binary_sensor.cat_fountain_heater_installed",
+   "device_id": "dev000000000000000000000fountain",
+   "platform": "petkit",
+   "translation_key": "heater_installed",
+   "entity_category": "diagnostic"
+  },
+  "binary_sensor.cat_fountain_waste_tank_installed": {
+   "entity_id": "binary_sensor.cat_fountain_waste_tank_installed",
+   "device_id": "dev000000000000000000000fountain",
+   "platform": "petkit",
+   "translation_key": "waste_tank_installed",
+   "entity_category": "diagnostic"
+  },
+  "binary_sensor.cat_fountain_clean_water_tank_installed": {
+   "entity_id": "binary_sensor.cat_fountain_clean_water_tank_installed",
+   "device_id": "dev000000000000000000000fountain",
+   "platform": "petkit",
+   "translation_key": "clean_water_tank_installed",
+   "entity_category": "diagnostic"
+  },
+  "switch.cat_fountain_indicator_light": {
+   "entity_id": "switch.cat_fountain_indicator_light",
+   "device_id": "dev000000000000000000000fountain",
+   "platform": "petkit",
+   "translation_key": "indicator_light",
+   "entity_category": "config"
+  },
+  "switch.cat_fountain_child_lock": {
+   "entity_id": "switch.cat_fountain_child_lock",
+   "device_id": "dev000000000000000000000fountain",
+   "platform": "petkit",
+   "translation_key": "child_lock",
+   "entity_category": "config"
+  },
+  "switch.cat_fountain_camera": {
+   "entity_id": "switch.cat_fountain_camera",
+   "device_id": "dev000000000000000000000fountain",
+   "platform": "petkit",
+   "translation_key": "camera"
+  },
+  "switch.cat_fountain_do_not_disturb": {
+   "entity_id": "switch.cat_fountain_do_not_disturb",
+   "device_id": "dev000000000000000000000fountain",
+   "platform": "petkit",
+   "translation_key": "do_not_disturb",
+   "entity_category": "config"
+  },
+  "switch.cat_fountain_pet_tracking": {
+   "entity_id": "switch.cat_fountain_pet_tracking",
+   "device_id": "dev000000000000000000000fountain",
+   "platform": "petkit",
+   "translation_key": "pet_tracking",
+   "entity_category": "config"
+  },
+  "switch.cat_fountain_display_timestamp": {
+   "entity_id": "switch.cat_fountain_display_timestamp",
+   "device_id": "dev000000000000000000000fountain",
+   "platform": "petkit",
+   "translation_key": "video_timestamp",
+   "entity_category": "config"
+  },
+  "switch.cat_fountain_microphone": {
+   "entity_id": "switch.cat_fountain_microphone",
+   "device_id": "dev000000000000000000000fountain",
+   "platform": "petkit",
+   "translation_key": "microphone",
+   "entity_category": "config"
+  },
+  "switch.cat_fountain_night_vision": {
+   "entity_id": "switch.cat_fountain_night_vision",
+   "device_id": "dev000000000000000000000fountain",
+   "platform": "petkit",
+   "translation_key": "night_vision",
+   "entity_category": "config"
+  },
+  "switch.cat_fountain_system_sound": {
+   "entity_id": "switch.cat_fountain_system_sound",
+   "device_id": "dev000000000000000000000fountain",
+   "platform": "petkit",
+   "translation_key": "system_notification",
+   "entity_category": "config"
+  },
+  "switch.cat_fountain_auto_refill": {
+   "entity_id": "switch.cat_fountain_auto_refill",
+   "device_id": "dev000000000000000000000fountain",
+   "platform": "petkit",
+   "translation_key": "auto_refill",
+   "entity_category": "config"
+  },
+  "switch.cat_fountain_pet_detection": {
+   "entity_id": "switch.cat_fountain_pet_detection",
+   "device_id": "dev000000000000000000000fountain",
+   "platform": "petkit",
+   "translation_key": "pet_detection",
+   "entity_category": "config"
+  },
+  "switch.cat_fountain_drink_detection": {
+   "entity_id": "switch.cat_fountain_drink_detection",
+   "device_id": "dev000000000000000000000fountain",
+   "platform": "petkit",
+   "translation_key": "drink_detection",
+   "entity_category": "config"
+  },
+  "switch.cat_fountain_clean_water_lack_alarm_light": {
+   "entity_id": "switch.cat_fountain_clean_water_lack_alarm_light",
+   "device_id": "dev000000000000000000000fountain",
+   "platform": "petkit",
+   "translation_key": "clean_water_lack_light",
+   "entity_category": "config"
+  },
+  "switch.cat_fountain_clean_water_empty_alarm_light": {
+   "entity_id": "switch.cat_fountain_clean_water_empty_alarm_light",
+   "device_id": "dev000000000000000000000fountain",
+   "platform": "petkit",
+   "translation_key": "clean_water_empty_light",
+   "entity_category": "config"
+  },
+  "switch.cat_fountain_waste_tank_full_alarm_light": {
+   "entity_id": "switch.cat_fountain_waste_tank_full_alarm_light",
+   "device_id": "dev000000000000000000000fountain",
+   "platform": "petkit",
+   "translation_key": "waste_water_full_light",
+   "entity_category": "config"
+  },
+  "button.cat_fountain_refill": {
+   "entity_id": "button.cat_fountain_refill",
+   "device_id": "dev000000000000000000000fountain",
+   "platform": "petkit",
+   "translation_key": "refill"
+  },
+  "button.cat_fountain_drain": {
+   "entity_id": "button.cat_fountain_drain",
+   "device_id": "dev000000000000000000000fountain",
+   "platform": "petkit",
+   "translation_key": "drain"
+  },
+  "button.cat_fountain_drain_and_flush": {
+   "entity_id": "button.cat_fountain_drain_and_flush",
+   "device_id": "dev000000000000000000000fountain",
+   "platform": "petkit",
+   "translation_key": "drain_and_flush"
+  },
+  "button.cat_fountain_reset_filter": {
+   "entity_id": "button.cat_fountain_reset_filter",
+   "device_id": "dev000000000000000000000fountain",
+   "platform": "petkit",
+   "translation_key": "reset_filter"
+  },
+  "button.cat_fountain_deep_clean": {
+   "entity_id": "button.cat_fountain_deep_clean",
+   "device_id": "dev000000000000000000000fountain",
+   "platform": "petkit",
+   "translation_key": "deep_clean"
+  },
+  "number.cat_fountain_fountain_run_time": {
+   "entity_id": "number.cat_fountain_fountain_run_time",
+   "device_id": "dev000000000000000000000fountain",
+   "platform": "petkit",
+   "translation_key": "fountain_time",
+   "entity_category": "config"
+  },
+  "number.cat_fountain_sleep_time": {
+   "entity_id": "number.cat_fountain_sleep_time",
+   "device_id": "dev000000000000000000000fountain",
+   "platform": "petkit",
+   "translation_key": "sleep_time",
+   "entity_category": "config"
+  },
+  "number.cat_fountain_pet_notify_interval": {
+   "entity_id": "number.cat_fountain_pet_notify_interval",
+   "device_id": "dev000000000000000000000fountain",
+   "platform": "petkit",
+   "translation_key": "pet_notify_interval",
+   "entity_category": "config"
+  },
+  "select.cat_fountain_flow": {
+   "entity_id": "select.cat_fountain_flow",
+   "device_id": "dev000000000000000000000fountain",
+   "platform": "petkit",
+   "translation_key": "flow"
+  },
+  "select.cat_fountain_auto_dran_and_refill": {
+   "entity_id": "select.cat_fountain_auto_dran_and_refill",
+   "device_id": "dev000000000000000000000fountain",
+   "platform": "petkit",
+   "translation_key": "auto_drain_refill"
+  },
+  "select.cat_fountain_auto_drain_and_flush": {
+   "entity_id": "select.cat_fountain_auto_drain_and_flush",
+   "device_id": "dev000000000000000000000fountain",
+   "platform": "petkit",
+   "translation_key": "auto_drain_flush"
+  },
+  "image.cat_fountain_last_drink_event": {
+   "entity_id": "image.cat_fountain_last_drink_event",
+   "device_id": "dev000000000000000000000fountain",
+   "platform": "petkit",
+   "translation_key": "last_drink_event"
+  },
+  "image.cat_fountain_last_pet_detect_event": {
+   "entity_id": "image.cat_fountain_last_pet_detect_event",
+   "device_id": "dev000000000000000000000fountain",
+   "platform": "petkit",
+   "translation_key": "last_pet_detect_event"
+  },
+  "sensor.acme_scale_weight": {
+   "entity_id": "sensor.acme_scale_weight",
+   "device_id": "dev000000000000000000000000other",
+   "platform": "acme",
+   "translation_key": "weight"
+  },
+  "camera.cat_fountain": {
+   "entity_id": "camera.cat_fountain",
+   "device_id": "dev000000000000000000000fountain",
+   "platform": "petkit",
+   "translation_key": "camera"
+  }
+ },
+ "states": {
+  "sensor.cat_fountain_device_status": {
+   "entity_id": "sensor.cat_fountain_device_status",
+   "state": "online_ac",
+   "attributes": {
+    "friendly_name": "Cat fountain device status",
+    "device_class": "enum",
+    "options": [
+     "offline",
+     "online_ac",
+     "online_battery",
+     "unknown"
+    ]
+   }
+  },
+  "sensor.cat_fountain_rssi": {
+   "entity_id": "sensor.cat_fountain_rssi",
+   "state": "-58",
+   "attributes": {
+    "friendly_name": "Cat fountain rssi",
+    "unit_of_measurement": "dBm",
+    "device_class": "signal_strength"
+   }
+  },
+  "sensor.cat_fountain_error": {
+   "entity_id": "sensor.cat_fountain_error",
+   "state": "No error",
+   "attributes": {
+    "friendly_name": "Cat fountain error"
+   }
+  },
+  "sensor.cat_fountain_care_remaining_days": {
+   "entity_id": "sensor.cat_fountain_care_remaining_days",
+   "state": "unavailable",
+   "attributes": {
+    "friendly_name": "Cat fountain care remaining days",
+    "unit_of_measurement": "d"
+   }
+  },
+  "sensor.cat_fountain_drink_times": {
+   "entity_id": "sensor.cat_fountain_drink_times",
+   "state": "6",
+   "attributes": {
+    "friendly_name": "Cat fountain drink times",
+    "state_class": "total"
+   }
+  },
+  "sensor.cat_fountain_last_pet_to_drink": {
+   "entity_id": "sensor.cat_fountain_last_pet_to_drink",
+   "state": "Mochi",
+   "attributes": {
+    "friendly_name": "Cat fountain last pet to drink",
+    "timestamp": "@-12",
+    "pet_id": 101,
+    "event_id": "evt_000001"
+   }
+  },
+  "sensor.cat_fountain_raw_drink_data": {
+   "entity_id": "sensor.cat_fountain_raw_drink_data",
+   "state": "6",
+   "attributes": {
+    "friendly_name": "Cat fountain raw drink data",
+    "device_id": 1000001,
+    "count": 6,
+    "events": [
+     {
+      "timestamp": "@-12",
+      "pet_id": 101,
+      "pet_name": "Mochi",
+      "event_id": "evt_000001"
+     },
+     {
+      "timestamp": "@-95",
+      "pet_id": 102,
+      "pet_name": "Tofu",
+      "event_id": "evt_000002"
+     },
+     {
+      "timestamp": "@-160",
+      "pet_id": 0,
+      "pet_name": "Unknown",
+      "event_id": "evt_000003"
+     },
+     {
+      "timestamp": "@-300",
+      "pet_id": 101,
+      "pet_name": "Mochi",
+      "event_id": "evt_000004"
+     },
+     {
+      "timestamp": "@-420",
+      "pet_id": 102,
+      "pet_name": "Tofu",
+      "event_id": "evt_000005"
+     },
+     {
+      "timestamp": "@-610",
+      "pet_id": 101,
+      "pet_name": "Mochi",
+      "event_id": "evt_000006"
+     }
+    ]
+   }
+  },
+  "sensor.cat_fountain_filter_left_days": {
+   "entity_id": "sensor.cat_fountain_filter_left_days",
+   "state": "22",
+   "attributes": {
+    "friendly_name": "Cat fountain filter left days",
+    "unit_of_measurement": "d",
+    "state_class": "measurement"
+   }
+  },
+  "sensor.cat_fountain_clean_water_tank_state": {
+   "entity_id": "sensor.cat_fountain_clean_water_tank_state",
+   "state": "normal",
+   "attributes": {
+    "friendly_name": "Cat fountain clean water tank state",
+    "device_class": "enum",
+    "options": [
+     "normal",
+     "empty",
+     "low",
+     "unknown"
+    ]
+   }
+  },
+  "sensor.cat_fountain_drink_count": {
+   "entity_id": "sensor.cat_fountain_drink_count",
+   "state": "7",
+   "attributes": {
+    "friendly_name": "Cat fountain drink count",
+    "state_class": "total_increasing"
+   }
+  },
+  "sensor.cat_fountain_average_drink_time": {
+   "entity_id": "sensor.cat_fountain_average_drink_time",
+   "state": "38",
+   "attributes": {
+    "friendly_name": "Cat fountain average drink time",
+    "unit_of_measurement": "s",
+    "state_class": "measurement"
+   }
+  },
+  "sensor.cat_fountain_next_flush": {
+   "entity_id": "sensor.cat_fountain_next_flush",
+   "state": "@+2580",
+   "attributes": {
+    "friendly_name": "Cat fountain next flush",
+    "device_class": "timestamp"
+   }
+  },
+  "sensor.cat_fountain_next_water_change": {
+   "entity_id": "sensor.cat_fountain_next_water_change",
+   "state": "@+1080",
+   "attributes": {
+    "friendly_name": "Cat fountain next water change",
+    "device_class": "timestamp"
+   }
+  },
+  "binary_sensor.cat_fountain_care_subscription": {
+   "entity_id": "binary_sensor.cat_fountain_care_subscription",
+   "state": "unavailable",
+   "attributes": {
+    "friendly_name": "Cat fountain care subscription"
+   }
+  },
+  "binary_sensor.cat_fountain_pump": {
+   "entity_id": "binary_sensor.cat_fountain_pump",
+   "state": "on",
+   "attributes": {
+    "friendly_name": "Cat fountain pump",
+    "device_class": "running"
+   }
+  },
+  "binary_sensor.cat_fountain_water_pump_running": {
+   "entity_id": "binary_sensor.cat_fountain_water_pump_running",
+   "state": "off",
+   "attributes": {
+    "friendly_name": "Cat fountain water pump running",
+    "device_class": "running"
+   }
+  },
+  "binary_sensor.cat_fountain_clean_water_tank_low": {
+   "entity_id": "binary_sensor.cat_fountain_clean_water_tank_low",
+   "state": "off",
+   "attributes": {
+    "friendly_name": "Cat fountain clean water tank low",
+    "device_class": "problem"
+   }
+  },
+  "binary_sensor.cat_fountain_clean_water_tank_empty": {
+   "entity_id": "binary_sensor.cat_fountain_clean_water_tank_empty",
+   "state": "off",
+   "attributes": {
+    "friendly_name": "Cat fountain clean water tank empty",
+    "device_class": "problem"
+   }
+  },
+  "binary_sensor.cat_fountain_waste_tank_full": {
+   "entity_id": "binary_sensor.cat_fountain_waste_tank_full",
+   "state": "off",
+   "attributes": {
+    "friendly_name": "Cat fountain waste tank full",
+    "device_class": "problem"
+   }
+  },
+  "binary_sensor.cat_fountain_adding_water": {
+   "entity_id": "binary_sensor.cat_fountain_adding_water",
+   "state": "off",
+   "attributes": {
+    "friendly_name": "Cat fountain adding water",
+    "device_class": "running"
+   }
+  },
+  "binary_sensor.cat_fountain_flushing": {
+   "entity_id": "binary_sensor.cat_fountain_flushing",
+   "state": "off",
+   "attributes": {
+    "friendly_name": "Cat fountain flushing",
+    "device_class": "running"
+   }
+  },
+  "binary_sensor.cat_fountain_disinfecting": {
+   "entity_id": "binary_sensor.cat_fountain_disinfecting",
+   "state": "off",
+   "attributes": {
+    "friendly_name": "Cat fountain disinfecting",
+    "device_class": "running"
+   }
+  },
+  "binary_sensor.cat_fountain_recirculation_tray_low": {
+   "entity_id": "binary_sensor.cat_fountain_recirculation_tray_low",
+   "state": "off",
+   "attributes": {
+    "friendly_name": "Cat fountain recirculation tray low",
+    "device_class": "problem"
+   }
+  },
+  "binary_sensor.cat_fountain_heater_installed": {
+   "entity_id": "binary_sensor.cat_fountain_heater_installed",
+   "state": "off",
+   "attributes": {
+    "friendly_name": "Cat fountain heater installed"
+   }
+  },
+  "binary_sensor.cat_fountain_waste_tank_installed": {
+   "entity_id": "binary_sensor.cat_fountain_waste_tank_installed",
+   "state": "on",
+   "attributes": {
+    "friendly_name": "Cat fountain waste tank installed"
+   }
+  },
+  "binary_sensor.cat_fountain_clean_water_tank_installed": {
+   "entity_id": "binary_sensor.cat_fountain_clean_water_tank_installed",
+   "state": "on",
+   "attributes": {
+    "friendly_name": "Cat fountain clean water tank installed"
+   }
+  },
+  "switch.cat_fountain_indicator_light": {
+   "entity_id": "switch.cat_fountain_indicator_light",
+   "state": "on",
+   "attributes": {
+    "friendly_name": "Cat fountain indicator light"
+   }
+  },
+  "switch.cat_fountain_child_lock": {
+   "entity_id": "switch.cat_fountain_child_lock",
+   "state": "off",
+   "attributes": {
+    "friendly_name": "Cat fountain child lock"
+   }
+  },
+  "switch.cat_fountain_camera": {
+   "entity_id": "switch.cat_fountain_camera",
+   "state": "on",
+   "attributes": {
+    "friendly_name": "Cat fountain camera"
+   }
+  },
+  "switch.cat_fountain_do_not_disturb": {
+   "entity_id": "switch.cat_fountain_do_not_disturb",
+   "state": "off",
+   "attributes": {
+    "friendly_name": "Cat fountain do not disturb"
+   }
+  },
+  "switch.cat_fountain_pet_tracking": {
+   "entity_id": "switch.cat_fountain_pet_tracking",
+   "state": "on",
+   "attributes": {
+    "friendly_name": "Cat fountain pet tracking"
+   }
+  },
+  "switch.cat_fountain_display_timestamp": {
+   "entity_id": "switch.cat_fountain_display_timestamp",
+   "state": "on",
+   "attributes": {
+    "friendly_name": "Cat fountain display timestamp"
+   }
+  },
+  "switch.cat_fountain_microphone": {
+   "entity_id": "switch.cat_fountain_microphone",
+   "state": "off",
+   "attributes": {
+    "friendly_name": "Cat fountain microphone"
+   }
+  },
+  "switch.cat_fountain_night_vision": {
+   "entity_id": "switch.cat_fountain_night_vision",
+   "state": "on",
+   "attributes": {
+    "friendly_name": "Cat fountain night vision"
+   }
+  },
+  "switch.cat_fountain_system_sound": {
+   "entity_id": "switch.cat_fountain_system_sound",
+   "state": "on",
+   "attributes": {
+    "friendly_name": "Cat fountain system sound"
+   }
+  },
+  "switch.cat_fountain_auto_refill": {
+   "entity_id": "switch.cat_fountain_auto_refill",
+   "state": "on",
+   "attributes": {
+    "friendly_name": "Cat fountain auto refill"
+   }
+  },
+  "switch.cat_fountain_pet_detection": {
+   "entity_id": "switch.cat_fountain_pet_detection",
+   "state": "on",
+   "attributes": {
+    "friendly_name": "Cat fountain pet detection"
+   }
+  },
+  "switch.cat_fountain_drink_detection": {
+   "entity_id": "switch.cat_fountain_drink_detection",
+   "state": "on",
+   "attributes": {
+    "friendly_name": "Cat fountain drink detection"
+   }
+  },
+  "switch.cat_fountain_clean_water_lack_alarm_light": {
+   "entity_id": "switch.cat_fountain_clean_water_lack_alarm_light",
+   "state": "on",
+   "attributes": {
+    "friendly_name": "Cat fountain clean water lack alarm light"
+   }
+  },
+  "switch.cat_fountain_clean_water_empty_alarm_light": {
+   "entity_id": "switch.cat_fountain_clean_water_empty_alarm_light",
+   "state": "on",
+   "attributes": {
+    "friendly_name": "Cat fountain clean water empty alarm light"
+   }
+  },
+  "switch.cat_fountain_waste_tank_full_alarm_light": {
+   "entity_id": "switch.cat_fountain_waste_tank_full_alarm_light",
+   "state": "on",
+   "attributes": {
+    "friendly_name": "Cat fountain waste tank full alarm light"
+   }
+  },
+  "button.cat_fountain_refill": {
+   "entity_id": "button.cat_fountain_refill",
+   "state": "unknown",
+   "attributes": {
+    "friendly_name": "Cat fountain refill"
+   }
+  },
+  "button.cat_fountain_drain": {
+   "entity_id": "button.cat_fountain_drain",
+   "state": "unknown",
+   "attributes": {
+    "friendly_name": "Cat fountain drain"
+   }
+  },
+  "button.cat_fountain_drain_and_flush": {
+   "entity_id": "button.cat_fountain_drain_and_flush",
+   "state": "unknown",
+   "attributes": {
+    "friendly_name": "Cat fountain drain and flush"
+   }
+  },
+  "button.cat_fountain_reset_filter": {
+   "entity_id": "button.cat_fountain_reset_filter",
+   "state": "unknown",
+   "attributes": {
+    "friendly_name": "Cat fountain reset filter"
+   }
+  },
+  "button.cat_fountain_deep_clean": {
+   "entity_id": "button.cat_fountain_deep_clean",
+   "state": "unknown",
+   "attributes": {
+    "friendly_name": "Cat fountain deep clean"
+   }
+  },
+  "number.cat_fountain_fountain_run_time": {
+   "entity_id": "number.cat_fountain_fountain_run_time",
+   "state": "3",
+   "attributes": {
+    "friendly_name": "Cat fountain fountain run time",
+    "min": 1,
+    "max": 24,
+    "step": 1,
+    "mode": "slider",
+    "unit_of_measurement": "h"
+   }
+  },
+  "number.cat_fountain_sleep_time": {
+   "entity_id": "number.cat_fountain_sleep_time",
+   "state": "3",
+   "attributes": {
+    "friendly_name": "Cat fountain sleep time",
+    "min": 1,
+    "max": 24,
+    "step": 1,
+    "mode": "slider",
+    "unit_of_measurement": "h"
+   }
+  },
+  "number.cat_fountain_pet_notify_interval": {
+   "entity_id": "number.cat_fountain_pet_notify_interval",
+   "state": "60",
+   "attributes": {
+    "friendly_name": "Cat fountain pet notify interval",
+    "min": 10,
+    "max": 180,
+    "step": 10,
+    "mode": "slider",
+    "unit_of_measurement": "min"
+   }
+  },
+  "select.cat_fountain_flow": {
+   "entity_id": "select.cat_fountain_flow",
+   "state": "Continuous",
+   "attributes": {
+    "friendly_name": "Cat fountain flow",
+    "options": [
+     "Do not flow",
+     "Continuous",
+     "Intermittent",
+     "Motion activated"
+    ]
+   }
+  },
+  "select.cat_fountain_auto_dran_and_refill": {
+   "entity_id": "select.cat_fountain_auto_dran_and_refill",
+   "state": "Every 1 day",
+   "attributes": {
+    "friendly_name": "Cat fountain Auto dran and refill",
+    "options": [
+     "Disabled",
+     "Every 1 day",
+     "Every 2 days",
+     "Every 3 days",
+     "Every 4 days",
+     "Every 5 days",
+     "Every 6 days",
+     "Every 7 days"
+    ]
+   }
+  },
+  "select.cat_fountain_auto_drain_and_flush": {
+   "entity_id": "select.cat_fountain_auto_drain_and_flush",
+   "state": "Every 3 days",
+   "attributes": {
+    "friendly_name": "Cat fountain auto drain and flush",
+    "options": [
+     "Disabled",
+     "Every 1 day",
+     "Every 2 days",
+     "Every 3 days",
+     "Every 4 days",
+     "Every 5 days",
+     "Every 6 days",
+     "Every 7 days"
+    ]
+   }
+  },
+  "image.cat_fountain_last_drink_event": {
+   "entity_id": "image.cat_fountain_last_drink_event",
+   "state": "@-12",
+   "attributes": {
+    "friendly_name": "Cat fountain last drink event",
+    "entity_picture": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20320%20180%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%235c7cfa%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2322b8cf%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%22320%22%20height%3D%22180%22%20fill%3D%22url%28%23g%29%22/%3E%3Ccircle%20cx%3D%22160%22%20cy%3D%2280%22%20r%3D%2228%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.7%22%20stroke-width%3D%226%22/%3E%3Ccircle%20cx%3D%22160%22%20cy%3D%2280%22%20r%3D%229%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.7%22/%3E%3Ctext%20x%3D%22160%22%20y%3D%22150%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.85%22%20text-anchor%3D%22middle%22%3Eplaceholder%3A%20last%20drink%3C/text%3E%3C/svg%3E"
+   }
+  },
+  "image.cat_fountain_last_pet_detect_event": {
+   "entity_id": "image.cat_fountain_last_pet_detect_event",
+   "state": "@-40",
+   "attributes": {
+    "friendly_name": "Cat fountain last pet detect event",
+    "entity_picture": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20320%20180%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%237950f2%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23e64980%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%22320%22%20height%3D%22180%22%20fill%3D%22url%28%23g%29%22/%3E%3Ccircle%20cx%3D%22160%22%20cy%3D%2280%22%20r%3D%2228%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.7%22%20stroke-width%3D%226%22/%3E%3Ccircle%20cx%3D%22160%22%20cy%3D%2280%22%20r%3D%229%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.7%22/%3E%3Ctext%20x%3D%22160%22%20y%3D%22150%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.85%22%20text-anchor%3D%22middle%22%3Eplaceholder%3A%20pet%20seen%3C/text%3E%3C/svg%3E"
+   }
+  },
+  "sensor.acme_scale_weight": {
+   "entity_id": "sensor.acme_scale_weight",
+   "state": "1.2",
+   "attributes": {
+    "unit_of_measurement": "kg"
+   }
+  },
+  "camera.cat_fountain": {
+   "entity_id": "camera.cat_fountain",
+   "state": "streaming",
+   "attributes": {
+    "friendly_name": "Cat fountain ",
+    "entity_picture": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20320%20180%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23495057%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%231c7ed6%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%22320%22%20height%3D%22180%22%20fill%3D%22url%28%23g%29%22/%3E%3Ccircle%20cx%3D%22160%22%20cy%3D%2280%22%20r%3D%2228%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.7%22%20stroke-width%3D%226%22/%3E%3Ccircle%20cx%3D%22160%22%20cy%3D%2280%22%20r%3D%229%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.7%22/%3E%3Ctext%20x%3D%22160%22%20y%3D%22150%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.85%22%20text-anchor%3D%22middle%22%3Eplaceholder%3A%20camera%3C/text%3E%3C/svg%3E",
+    "access_token": "test-token"
+   }
+  }
+ },
+ "translations": {
+  "sensor.device_status": {
+   "offline": "Offline",
+   "online_ac": "Online",
+   "online_battery": "Online (battery)",
+   "unknown": "Unknown"
+  },
+  "sensor.clean_water_tank_state": {
+   "normal": "Normal",
+   "empty": "Empty",
+   "low": "Low",
+   "unknown": "Unknown"
+  }
+ },
+ "history": {
+  "sensor.cat_fountain_drink_count": [
+   [
+    44100,
+    "0"
+   ],
+   [
+    43972,
+    "1"
+   ],
+   [
+    43922,
+    "2"
+   ],
+   [
+    43878,
+    "3"
+   ],
+   [
+    43762,
+    "4"
+   ],
+   [
+    43322,
+    "5"
+   ],
+   [
+    43262,
+    "6"
+   ],
+   [
+    42973,
+    "7"
+   ],
+   [
+    42737,
+    "8"
+   ],
+   [
+    42660,
+    "0"
+   ],
+   [
+    42554,
+    "1"
+   ],
+   [
+    42512,
+    "2"
+   ],
+   [
+    42487,
+    "3"
+   ],
+   [
+    42454,
+    "4"
+   ],
+   [
+    42445,
+    "5"
+   ],
+   [
+    42191,
+    "6"
+   ],
+   [
+    42138,
+    "7"
+   ],
+   [
+    41774,
+    "8"
+   ],
+   [
+    41742,
+    "9"
+   ],
+   [
+    41591,
+    "10"
+   ],
+   [
+    41220,
+    "0"
+   ],
+   [
+    41069,
+    "1"
+   ],
+   [
+    41064,
+    "2"
+   ],
+   [
+    40937,
+    "3"
+   ],
+   [
+    40733,
+    "4"
+   ],
+   [
+    40321,
+    "5"
+   ],
+   [
+    40032,
+    "6"
+   ],
+   [
+    40009,
+    "7"
+   ],
+   [
+    39997,
+    "8"
+   ],
+   [
+    39906,
+    "9"
+   ],
+   [
+    39899,
+    "10"
+   ],
+   [
+    39780,
+    "0"
+   ],
+   [
+    39655,
+    "1"
+   ],
+   [
+    39649,
+    "2"
+   ],
+   [
+    39478,
+    "3"
+   ],
+   [
+    39455,
+    "4"
+   ],
+   [
+    39298,
+    "5"
+   ],
+   [
+    39157,
+    "6"
+   ],
+   [
+    38938,
+    "7"
+   ],
+   [
+    38892,
+    "8"
+   ],
+   [
+    38643,
+    "9"
+   ],
+   [
+    38610,
+    "10"
+   ],
+   [
+    38340,
+    "0"
+   ],
+   [
+    38099,
+    "1"
+   ],
+   [
+    37940,
+    "2"
+   ],
+   [
+    37679,
+    "3"
+   ],
+   [
+    37163,
+    "4"
+   ],
+   [
+    37141,
+    "5"
+   ],
+   [
+    37119,
+    "6"
+   ],
+   [
+    36900,
+    "0"
+   ],
+   [
+    36748,
+    "1"
+   ],
+   [
+    36742,
+    "2"
+   ],
+   [
+    36671,
+    "3"
+   ],
+   [
+    36486,
+    "4"
+   ],
+   [
+    36449,
+    "5"
+   ],
+   [
+    36108,
+    "6"
+   ],
+   [
+    35749,
+    "7"
+   ],
+   [
+    35715,
+    "8"
+   ],
+   [
+    35603,
+    "9"
+   ],
+   [
+    35562,
+    "10"
+   ],
+   [
+    35460,
+    "0"
+   ],
+   [
+    34922,
+    "1"
+   ],
+   [
+    34817,
+    "2"
+   ],
+   [
+    34787,
+    "3"
+   ],
+   [
+    34690,
+    "4"
+   ],
+   [
+    34555,
+    "5"
+   ],
+   [
+    34502,
+    "6"
+   ],
+   [
+    34477,
+    "7"
+   ],
+   [
+    34342,
+    "8"
+   ],
+   [
+    34231,
+    "9"
+   ],
+   [
+    34020,
+    "0"
+   ],
+   [
+    33823,
+    "1"
+   ],
+   [
+    33491,
+    "2"
+   ],
+   [
+    33376,
+    "3"
+   ],
+   [
+    33287,
+    "4"
+   ],
+   [
+    32977,
+    "5"
+   ],
+   [
+    32915,
+    "6"
+   ],
+   [
+    32814,
+    "7"
+   ],
+   [
+    32580,
+    "0"
+   ],
+   [
+    32401,
+    "1"
+   ],
+   [
+    32309,
+    "2"
+   ],
+   [
+    32239,
+    "3"
+   ],
+   [
+    32213,
+    "4"
+   ],
+   [
+    31961,
+    "5"
+   ],
+   [
+    31850,
+    "6"
+   ],
+   [
+    31694,
+    "7"
+   ],
+   [
+    31631,
+    "8"
+   ],
+   [
+    31549,
+    "9"
+   ],
+   [
+    31502,
+    "10"
+   ],
+   [
+    31303,
+    "11"
+   ],
+   [
+    31140,
+    "0"
+   ],
+   [
+    31030,
+    "1"
+   ],
+   [
+    30952,
+    "2"
+   ],
+   [
+    30468,
+    "3"
+   ],
+   [
+    30414,
+    "4"
+   ],
+   [
+    30393,
+    "5"
+   ],
+   [
+    29968,
+    "6"
+   ],
+   [
+    29937,
+    "7"
+   ],
+   [
+    29893,
+    "8"
+   ],
+   [
+    29742,
+    "9"
+   ],
+   [
+    29700,
+    "0"
+   ],
+   [
+    29546,
+    "1"
+   ],
+   [
+    29537,
+    "2"
+   ],
+   [
+    29530,
+    "3"
+   ],
+   [
+    29479,
+    "4"
+   ],
+   [
+    29118,
+    "5"
+   ],
+   [
+    28736,
+    "6"
+   ],
+   [
+    28700,
+    "7"
+   ],
+   [
+    28483,
+    "8"
+   ],
+   [
+    28310,
+    "9"
+   ],
+   [
+    28260,
+    "0"
+   ],
+   [
+    28184,
+    "1"
+   ],
+   [
+    27648,
+    "2"
+   ],
+   [
+    27596,
+    "3"
+   ],
+   [
+    27520,
+    "4"
+   ],
+   [
+    27503,
+    "5"
+   ],
+   [
+    27440,
+    "6"
+   ],
+   [
+    27318,
+    "7"
+   ],
+   [
+    27285,
+    "8"
+   ],
+   [
+    27047,
+    "9"
+   ],
+   [
+    26905,
+    "10"
+   ],
+   [
+    26861,
+    "11"
+   ],
+   [
+    26820,
+    "0"
+   ],
+   [
+    26670,
+    "1"
+   ],
+   [
+    26551,
+    "2"
+   ],
+   [
+    26526,
+    "3"
+   ],
+   [
+    26344,
+    "4"
+   ],
+   [
+    26202,
+    "5"
+   ],
+   [
+    25779,
+    "6"
+   ],
+   [
+    25539,
+    "7"
+   ],
+   [
+    25380,
+    "0"
+   ],
+   [
+    25185,
+    "1"
+   ],
+   [
+    25070,
+    "2"
+   ],
+   [
+    25010,
+    "3"
+   ],
+   [
+    24843,
+    "4"
+   ],
+   [
+    24781,
+    "5"
+   ],
+   [
+    24550,
+    "6"
+   ],
+   [
+    24536,
+    "7"
+   ],
+   [
+    24528,
+    "8"
+   ],
+   [
+    24431,
+    "9"
+   ],
+   [
+    24334,
+    "10"
+   ],
+   [
+    24225,
+    "11"
+   ],
+   [
+    23940,
+    "0"
+   ],
+   [
+    23741,
+    "1"
+   ],
+   [
+    23601,
+    "2"
+   ],
+   [
+    23550,
+    "3"
+   ],
+   [
+    23438,
+    "4"
+   ],
+   [
+    23340,
+    "5"
+   ],
+   [
+    23176,
+    "6"
+   ],
+   [
+    23131,
+    "7"
+   ],
+   [
+    23060,
+    "8"
+   ],
+   [
+    22784,
+    "9"
+   ],
+   [
+    22500,
+    "0"
+   ],
+   [
+    22446,
+    "1"
+   ],
+   [
+    22097,
+    "2"
+   ],
+   [
+    21995,
+    "3"
+   ],
+   [
+    21993,
+    "4"
+   ],
+   [
+    21477,
+    "5"
+   ],
+   [
+    21264,
+    "6"
+   ],
+   [
+    21122,
+    "7"
+   ],
+   [
+    21060,
+    "0"
+   ],
+   [
+    21022,
+    "1"
+   ],
+   [
+    20732,
+    "2"
+   ],
+   [
+    20453,
+    "3"
+   ],
+   [
+    20274,
+    "4"
+   ],
+   [
+    20172,
+    "5"
+   ],
+   [
+    19936,
+    "6"
+   ],
+   [
+    19871,
+    "7"
+   ],
+   [
+    19782,
+    "8"
+   ],
+   [
+    19620,
+    "0"
+   ],
+   [
+    19480,
+    "1"
+   ],
+   [
+    19333,
+    "2"
+   ],
+   [
+    18787,
+    "3"
+   ],
+   [
+    18655,
+    "4"
+   ],
+   [
+    18535,
+    "5"
+   ],
+   [
+    18445,
+    "6"
+   ],
+   [
+    18326,
+    "7"
+   ],
+   [
+    18249,
+    "8"
+   ],
+   [
+    18180,
+    "0"
+   ],
+   [
+    18023,
+    "1"
+   ],
+   [
+    18013,
+    "2"
+   ],
+   [
+    17938,
+    "3"
+   ],
+   [
+    17760,
+    "4"
+   ],
+   [
+    17343,
+    "5"
+   ],
+   [
+    17333,
+    "6"
+   ],
+   [
+    17330,
+    "7"
+   ],
+   [
+    17164,
+    "8"
+   ],
+   [
+    16851,
+    "9"
+   ],
+   [
+    16740,
+    "0"
+   ],
+   [
+    16603,
+    "1"
+   ],
+   [
+    16501,
+    "2"
+   ],
+   [
+    16485,
+    "3"
+   ],
+   [
+    16378,
+    "4"
+   ],
+   [
+    16014,
+    "5"
+   ],
+   [
+    15808,
+    "6"
+   ],
+   [
+    15480,
+    "7"
+   ],
+   [
+    15300,
+    "0"
+   ],
+   [
+    15063,
+    "1"
+   ],
+   [
+    14961,
+    "2"
+   ],
+   [
+    14526,
+    "3"
+   ],
+   [
+    14172,
+    "4"
+   ],
+   [
+    14110,
+    "5"
+   ],
+   [
+    14014,
+    "6"
+   ],
+   [
+    13860,
+    "0"
+   ],
+   [
+    13686,
+    "1"
+   ],
+   [
+    13526,
+    "2"
+   ],
+   [
+    13405,
+    "3"
+   ],
+   [
+    13060,
+    "4"
+   ],
+   [
+    12573,
+    "5"
+   ],
+   [
+    12531,
+    "6"
+   ],
+   [
+    12420,
+    "0"
+   ],
+   [
+    12154,
+    "1"
+   ],
+   [
+    12139,
+    "2"
+   ],
+   [
+    11679,
+    "3"
+   ],
+   [
+    11645,
+    "4"
+   ],
+   [
+    11436,
+    "5"
+   ],
+   [
+    11419,
+    "6"
+   ],
+   [
+    11391,
+    "7"
+   ],
+   [
+    11157,
+    "8"
+   ],
+   [
+    10980,
+    "0"
+   ],
+   [
+    10775,
+    "1"
+   ],
+   [
+    10741,
+    "2"
+   ],
+   [
+    10655,
+    "3"
+   ],
+   [
+    10620,
+    "4"
+   ],
+   [
+    10408,
+    "5"
+   ],
+   [
+    10312,
+    "6"
+   ],
+   [
+    10249,
+    "7"
+   ],
+   [
+    9970,
+    "8"
+   ],
+   [
+    9960,
+    "9"
+   ],
+   [
+    9540,
+    "0"
+   ],
+   [
+    9463,
+    "1"
+   ],
+   [
+    9455,
+    "2"
+   ],
+   [
+    9324,
+    "3"
+   ],
+   [
+    9210,
+    "4"
+   ],
+   [
+    9090,
+    "5"
+   ],
+   [
+    8900,
+    "6"
+   ],
+   [
+    8770,
+    "7"
+   ],
+   [
+    8429,
+    "8"
+   ],
+   [
+    8398,
+    "9"
+   ],
+   [
+    8194,
+    "10"
+   ],
+   [
+    8100,
+    "0"
+   ],
+   [
+    7728,
+    "1"
+   ],
+   [
+    7614,
+    "2"
+   ],
+   [
+    7536,
+    "3"
+   ],
+   [
+    7395,
+    "4"
+   ],
+   [
+    7342,
+    "5"
+   ],
+   [
+    7319,
+    "6"
+   ],
+   [
+    7041,
+    "7"
+   ],
+   [
+    7009,
+    "8"
+   ],
+   [
+    6980,
+    "9"
+   ],
+   [
+    6961,
+    "10"
+   ],
+   [
+    6767,
+    "11"
+   ],
+   [
+    6660,
+    "0"
+   ],
+   [
+    6231,
+    "1"
+   ],
+   [
+    6221,
+    "2"
+   ],
+   [
+    6166,
+    "3"
+   ],
+   [
+    6140,
+    "4"
+   ],
+   [
+    5810,
+    "5"
+   ],
+   [
+    5570,
+    "6"
+   ],
+   [
+    5375,
+    "7"
+   ],
+   [
+    5220,
+    "0"
+   ],
+   [
+    5133,
+    "1"
+   ],
+   [
+    5131,
+    "2"
+   ],
+   [
+    4794,
+    "3"
+   ],
+   [
+    4660,
+    "4"
+   ],
+   [
+    4618,
+    "5"
+   ],
+   [
+    4485,
+    "6"
+   ],
+   [
+    4462,
+    "7"
+   ],
+   [
+    4223,
+    "8"
+   ],
+   [
+    3951,
+    "9"
+   ],
+   [
+    3780,
+    "0"
+   ],
+   [
+    3586,
+    "1"
+   ],
+   [
+    3541,
+    "2"
+   ],
+   [
+    3348,
+    "3"
+   ],
+   [
+    3299,
+    "4"
+   ],
+   [
+    3286,
+    "5"
+   ],
+   [
+    3059,
+    "6"
+   ],
+   [
+    3035,
+    "7"
+   ],
+   [
+    3004,
+    "8"
+   ],
+   [
+    2788,
+    "9"
+   ],
+   [
+    2340,
+    "0"
+   ],
+   [
+    2307,
+    "1"
+   ],
+   [
+    1606,
+    "2"
+   ],
+   [
+    1329,
+    "3"
+   ],
+   [
+    1322,
+    "4"
+   ],
+   [
+    1061,
+    "5"
+   ],
+   [
+    1032,
+    "6"
+   ],
+   [
+    973,
+    "7"
+   ],
+   [
+    900,
+    "0"
+   ],
+   [
+    900,
+    "0"
+   ],
+   [
+    697,
+    "1"
+   ],
+   [
+    693,
+    "2"
+   ],
+   [
+    625,
+    "3"
+   ],
+   [
+    610,
+    "1"
+   ],
+   [
+    505,
+    "4"
+   ],
+   [
+    462,
+    "5"
+   ],
+   [
+    420,
+    "2"
+   ],
+   [
+    300,
+    "3"
+   ],
+   [
+    190,
+    "6"
+   ],
+   [
+    160,
+    "4"
+   ],
+   [
+    95,
+    "5"
+   ],
+   [
+    75,
+    "7"
+   ],
+   [
+    12,
+    "6"
+   ],
+   [
+    5,
+    "7"
+   ]
+  ],
+  "sensor.cat_fountain_last_pet_to_drink": [
+   [
+    43200,
+    "Tofu"
+   ],
+   [
+    12,
+    "Mochi"
+   ]
+  ],
+  "sensor.cat_fountain_clean_water_tank_state": [
+   [
+    43200,
+    "normal"
+   ],
+   [
+    17480,
+    "low"
+   ],
+   [
+    17360,
+    "empty"
+   ],
+   [
+    17240,
+    "normal"
+   ],
+   [
+    4620,
+    "low"
+   ],
+   [
+    4320,
+    "normal"
+   ]
+  ],
+  "binary_sensor.cat_fountain_adding_water": [
+   [
+    43560,
+    "on"
+   ],
+   [
+    43558,
+    "off"
+   ],
+   [
+    43200,
+    "off"
+   ],
+   [
+    42120,
+    "on"
+   ],
+   [
+    42118,
+    "off"
+   ],
+   [
+    40680,
+    "on"
+   ],
+   [
+    40678,
+    "off"
+   ],
+   [
+    39240,
+    "on"
+   ],
+   [
+    39238,
+    "off"
+   ],
+   [
+    37800,
+    "on"
+   ],
+   [
+    37798,
+    "off"
+   ],
+   [
+    36360,
+    "on"
+   ],
+   [
+    36358,
+    "off"
+   ],
+   [
+    34920,
+    "on"
+   ],
+   [
+    34918,
+    "off"
+   ],
+   [
+    33480,
+    "on"
+   ],
+   [
+    33478,
+    "off"
+   ],
+   [
+    32040,
+    "on"
+   ],
+   [
+    32038,
+    "off"
+   ],
+   [
+    30600,
+    "on"
+   ],
+   [
+    30598,
+    "off"
+   ],
+   [
+    29160,
+    "on"
+   ],
+   [
+    29158,
+    "off"
+   ],
+   [
+    27720,
+    "on"
+   ],
+   [
+    27718,
+    "off"
+   ],
+   [
+    26280,
+    "on"
+   ],
+   [
+    26278,
+    "off"
+   ],
+   [
+    24840,
+    "on"
+   ],
+   [
+    24838,
+    "off"
+   ],
+   [
+    23400,
+    "on"
+   ],
+   [
+    23398,
+    "off"
+   ],
+   [
+    21960,
+    "on"
+   ],
+   [
+    21958,
+    "off"
+   ],
+   [
+    20520,
+    "on"
+   ],
+   [
+    20518,
+    "off"
+   ],
+   [
+    19080,
+    "on"
+   ],
+   [
+    19078,
+    "off"
+   ],
+   [
+    17640,
+    "on"
+   ],
+   [
+    17638,
+    "off"
+   ],
+   [
+    16200,
+    "on"
+   ],
+   [
+    16198,
+    "off"
+   ],
+   [
+    14760,
+    "on"
+   ],
+   [
+    14758,
+    "off"
+   ],
+   [
+    13320,
+    "on"
+   ],
+   [
+    13318,
+    "off"
+   ],
+   [
+    11880,
+    "on"
+   ],
+   [
+    11878,
+    "off"
+   ],
+   [
+    10440,
+    "on"
+   ],
+   [
+    10438,
+    "off"
+   ],
+   [
+    9000,
+    "on"
+   ],
+   [
+    8998,
+    "off"
+   ],
+   [
+    7560,
+    "on"
+   ],
+   [
+    7558,
+    "off"
+   ],
+   [
+    6120,
+    "on"
+   ],
+   [
+    6118,
+    "off"
+   ],
+   [
+    4680,
+    "on"
+   ],
+   [
+    4678,
+    "off"
+   ],
+   [
+    3240,
+    "on"
+   ],
+   [
+    3238,
+    "off"
+   ],
+   [
+    1800,
+    "on"
+   ],
+   [
+    1798,
+    "off"
+   ],
+   [
+    360,
+    "on"
+   ],
+   [
+    358,
+    "off"
+   ],
+   [
+    62,
+    "on"
+   ],
+   [
+    60,
+    "off"
+   ]
+  ],
+  "binary_sensor.cat_fountain_flushing": [
+   [
+    43200,
+    "off"
+   ],
+   [
+    40620,
+    "on"
+   ],
+   [
+    40616,
+    "off"
+   ],
+   [
+    36300,
+    "on"
+   ],
+   [
+    36296,
+    "off"
+   ],
+   [
+    31980,
+    "on"
+   ],
+   [
+    31976,
+    "off"
+   ],
+   [
+    27660,
+    "on"
+   ],
+   [
+    27656,
+    "off"
+   ],
+   [
+    23340,
+    "on"
+   ],
+   [
+    23336,
+    "off"
+   ],
+   [
+    19020,
+    "on"
+   ],
+   [
+    19016,
+    "off"
+   ],
+   [
+    14700,
+    "on"
+   ],
+   [
+    14696,
+    "off"
+   ],
+   [
+    10380,
+    "on"
+   ],
+   [
+    10376,
+    "off"
+   ],
+   [
+    6060,
+    "on"
+   ],
+   [
+    6056,
+    "off"
+   ],
+   [
+    1740,
+    "on"
+   ],
+   [
+    1736,
+    "off"
+   ]
+  ],
+  "binary_sensor.cat_fountain_disinfecting": [
+   [
+    43200,
+    "off"
+   ],
+   [
+    10480,
+    "on"
+   ],
+   [
+    10465,
+    "off"
+   ]
+  ],
+  "binary_sensor.cat_fountain_waste_tank_full": [
+   [
+    43200,
+    "off"
+   ],
+   [
+    9140,
+    "on"
+   ],
+   [
+    9020,
+    "off"
+   ]
+  ],
+  "binary_sensor.cat_fountain_waste_tank_installed": [
+   [
+    43200,
+    "on"
+   ],
+   [
+    9018,
+    "off"
+   ],
+   [
+    9016,
+    "on"
+   ]
+  ],
+  "binary_sensor.cat_fountain_recirculation_tray_low": [
+   [
+    43200,
+    "off"
+   ],
+   [
+    21700,
+    "on"
+   ],
+   [
+    21660,
+    "off"
+   ]
+  ],
+  "sensor.cat_fountain_filter_left_days": [
+   [
+    44700,
+    "26"
+   ],
+   [
+    43260,
+    "25"
+   ],
+   [
+    41820,
+    "24"
+   ],
+   [
+    40380,
+    "23"
+   ],
+   [
+    38940,
+    "22"
+   ],
+   [
+    37500,
+    "21"
+   ],
+   [
+    36060,
+    "20"
+   ],
+   [
+    34620,
+    "19"
+   ],
+   [
+    33180,
+    "18"
+   ],
+   [
+    31740,
+    "17"
+   ],
+   [
+    30300,
+    "16"
+   ],
+   [
+    28860,
+    "15"
+   ],
+   [
+    27420,
+    "14"
+   ],
+   [
+    25980,
+    "13"
+   ],
+   [
+    24540,
+    "12"
+   ],
+   [
+    23100,
+    "11"
+   ],
+   [
+    21660,
+    "10"
+   ],
+   [
+    20220,
+    "9"
+   ],
+   [
+    18780,
+    "8"
+   ],
+   [
+    17340,
+    "7"
+   ],
+   [
+    15900,
+    "6"
+   ],
+   [
+    14460,
+    "5"
+   ],
+   [
+    13020,
+    "4"
+   ],
+   [
+    11580,
+    "3"
+   ],
+   [
+    11490,
+    "30"
+   ],
+   [
+    10140,
+    "29"
+   ],
+   [
+    8700,
+    "28"
+   ],
+   [
+    7260,
+    "27"
+   ],
+   [
+    5820,
+    "26"
+   ],
+   [
+    4380,
+    "25"
+   ],
+   [
+    2940,
+    "24"
+   ],
+   [
+    1500,
+    "23"
+   ],
+   [
+    60,
+    "22"
+   ]
+  ],
+  "select.cat_fountain_flow": [
+   [
+    43200,
+    "Continuous"
+   ],
+   [
+    14400,
+    "Intermittent"
+   ],
+   [
+    12960,
+    "Continuous"
+   ],
+   [
+    2910,
+    "Do not flow"
+   ],
+   [
+    2880,
+    "Continuous"
+   ]
+  ],
+  "binary_sensor.cat_fountain_pump": [
+   [
+    43200,
+    "on"
+   ],
+   [
+    2910,
+    "off"
+   ],
+   [
+    2880,
+    "on"
+   ]
+  ],
+  "sensor.cat_fountain_device_status": [
+   [
+    43200,
+    "online_ac"
+   ],
+   [
+    5960,
+    "offline"
+   ],
+   [
+    5920,
+    "online_ac"
+   ]
+  ]
+ }
+}

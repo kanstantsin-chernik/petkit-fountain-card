@@ -48,7 +48,7 @@ and placeholder camera pictures; its icons are the same Material Design Icons Ho
    `frontend: extra_module_url: [/local/petkit-fountain-card/petkit-fountain-card.js]` in
    `configuration.yaml`, then restart.)
 4. Reload the browser. After updating the file later, add or bump a `?v=` suffix on the resource URL
-   (e.g. `…/petkit-fountain-card.js?v=1.0.0`) so phones don't keep a cached copy.
+   (e.g. `…/petkit-fountain-card.js?v=1.0.1`) so phones don't keep a cached copy.
 
 ### Add the card
 
@@ -85,6 +85,7 @@ entities:                                    # optional overrides
 | `flow_mode` | last mode | The mode the Flow toggle turns back on (otherwise the last one in the history, else the first). |
 | `camera` | `true` | `false` hides the Camera tab. |
 | `camera_view` | `live` | `live` embeds Home Assistant's own camera player; `snapshot` shows the camera picture, reloaded every 10 s. |
+| `schedule_tz_fix` | `true` | Read the next water change / flush as local times (see [Times](#times)). Set `false` once the integration sends them in real UTC. |
 | `entities` | auto | Override any discovered entity, keyed as in the table below. |
 
 ### The picture
@@ -124,9 +125,9 @@ just hide their row; the Care+ subscription entities are not used.
 <img src="docs/screenshots/phone-light-refilling.png" width="240" alt="Refilling"> <img src="docs/screenshots/phone-dark-drawer-full.png" width="240" alt="Drawer full, dark">
 
 The picture, the name, a status chip and one line such as *Last drink 12 min ago (Mochi) · 7 today ·
-Continuous*. The chip (tap it for details) is **OK** (blue), **Refilling / Flushing / Disinfecting**
+Continuous*. The chip (tap it for details) is **Ready** (blue), **Refilling / Flushing / Disinfecting**
 (yellow), **Water low / Tray low / Filter low** (orange), **Drawer full / Water empty / No drawer /
-Replace filter / Error** (red), or **Flow off / Offline** (grey).
+Replace filter / Error** (red), or **Flow off / Quiet hours / Offline** (grey).
 
 ### Main
 
@@ -166,6 +167,19 @@ schedules, the next water change and flush; pet and drink detection, pet trackin
 microphone, video timestamp and notifications; indicator and alarm lights, system sound, do not disturb
 and child lock; and device info: connection, Wi-Fi signal, battery, pump, firmware and model. Each uses
 the native action of its domain (`select.select_option`, `number.set_value`, `switch.turn_on` / `turn_off`).
+
+### Times
+
+Absolute times follow the time zone chosen in your Home Assistant profile (*server* or *local*, i.e.
+the browser's) and its 12/24-hour setting. Timestamps without an offset, such as the event pictures'
+times, are the server's clock and are read in the server's time zone.
+
+The `petkit` integration (1.30.0 and earlier) reads PetKit's next water change / flush, which PetKit
+sends as local times like `2026/12/15 09:00`, and labels them UTC, so a 9:00 AM water change in New York
+shows as 4:00 AM everywhere in Home Assistant. For the integration's own entities the card reads those
+digits as a wall-clock time in Home Assistant's time zone, the zone the integration gives PetKit by
+default. If you set a different time zone in the integration's advanced options, or once the integration
+is fixed, set `schedule_tz_fix: false`.
 
 ### Layout
 

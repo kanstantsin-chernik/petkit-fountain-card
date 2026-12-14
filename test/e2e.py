@@ -8,6 +8,8 @@ The harness pins the clock to 15:00 local time. Screenshots go to test/screensho
 import mimetypes
 import os
 import sys
+from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
 
 from playwright.sync_api import sync_playwright
 
@@ -26,10 +28,10 @@ def check(cond, msg):
         failures.append(msg)
 
 
-def open_page(browser, w, h, query=""):
+def open_page(browser, w, h, query="", tz="UTC"):
     phone = w < 600
     ctx = browser.new_context(viewport={"width": w, "height": h}, device_scale_factor=2 if phone else 1,
-                              has_touch=phone, is_mobile=phone, timezone_id="UTC", locale="en-US")
+                              has_touch=phone, is_mobile=phone, timezone_id=tz, locale="en-US")
 
     def serve(route):
         path = os.path.join(ROOT, route.request.url.split("http://card.test/", 1)[1].split("?")[0])
@@ -121,7 +123,7 @@ with sync_playwright() as pw:
     ctx, page, errors = open_page(browser, 360, 780)
     check(q(page, "r.querySelector('.name').textContent") == "Cat fountain", "device name from the device registry (name_by_user)")
     c = chip(page)
-    check(c[0] == "OK" and "ready" in c[1], f"status chip OK/blue {c}")
+    check(c[0] == "Ready" and "ready" in c[1], f"status chip Ready/blue {c}")
     check("ready" in q(page, "r.querySelector('svg.ft').getAttribute('class')"), "SVG fountain accent follows status (ready)")
     meta = q(page, "r.querySelector('.meta')?.textContent || ''")
     check(meta == "Last drink 12 min ago (Mochi) · 7 today · Continuous", f"header meta line {meta!r}")
@@ -455,6 +457,76 @@ with sync_playwright() as pw:
             tab(page, t)
             shot(page, f"desktop-{theme}-{t}.png")
         check(not errors, f"no console errors (desktop {theme}) {errors}")
+        ctx.close()
+
+    # ---- time zones. Fixture times come the way the petkit integration sends them: next water change /
+    # flush as the server-zone wall clock labelled +00:00, event images as naive server wall-clock times.
+    NY, TOKYO = "America/New_York", "Asia/Tokyo"
+
+    def settings_vals(page):
+        tab(page, "settings")
+        return q(page, "Object.fromEntries([...r.querySelectorAll('.ctl.info')].map(e => [e.querySelector('.cl').textContent, e.querySelector('.val').textContent]))")
+
+    def tomorrow_wd(page, zone):
+        now = datetime.fromtimestamp(page.evaluate("Date.now()") / 1000, ZoneInfo(zone))
+        return (now + timedelta(days=1)).strftime("%a")
+
+    def captions(page):
+        tab(page, "camera")
+        return q(page, "[...r.querySelectorAll('.shot .cap')].map(c => c.textContent.trim())")
+
+    # browser and server in New York (a typical home): 9:00 AM schedule shows as 9:00 AM local
+    ctx, page, errors = open_page(browser, 360, 780, "variant=tzcase", tz=NY)
+    wd = tomorrow_wd(page, NY)
+    nxt = q(page, "r.querySelector('[data-row=schedule] b')?.textContent")
+    check(nxt == "Water change in 18 h · flush in 19 h", f"NY: Next row counts from 3 PM to tomorrow 9/10 AM {nxt!r}")
+    sv = settings_vals(page)
+    check(sv.get("Next water change") == f"{wd} 9:00 AM (in 18 h)" and sv.get("Next flush") == f"{wd} 10:00 AM (in 19 h)",
+          f"NY: petkit schedule times read as local wall clock {sv.get('Next water change')!r} / {sv.get('Next flush')!r}")
+    cap = captions(page)
+    check(cap == ["Last drink12 min ago", "Last pet seen30 min ago"], f"NY: naive and aware image times {cap}")
+    tab(page, "history")
+    titles = q(page, "[...r.querySelectorAll('.ev time')].map(t => t.title)")
+    want = (datetime.fromtimestamp(page.evaluate("Date.now()") / 1000, ZoneInfo(NY)) - timedelta(minutes=12)).strftime("%-m/%-d/%Y, %-I:%M:%S %p")
+    check(want in titles, f"NY: history tooltip in local time ({want!r} in {titles[:3]})")
+    shot(page, "phone360-tz-newyork-settings.png")
+    check(not errors, f"no console errors (tz NY) {errors}")
+    ctx.close()
+
+    # same server, browser in Tokyo, profile set to the server's zone: still New York times
+    ctx, page, errors = open_page(browser, 360, 780, f"variant=tzcase&tz={NY}&ltz=server", tz=TOKYO)
+    wd = tomorrow_wd(page, NY)
+    sv = settings_vals(page)
+    check(sv.get("Next water change", "").startswith(f"{wd} 9:00 AM (") and sv.get("Next flush", "").startswith(f"{wd} 10:00 AM ("),
+          f"Tokyo browser, server zone: New York times {sv.get('Next water change')!r} / {sv.get('Next flush')!r}")
+    cap = captions(page)
+    check(cap == ["Last drink12 min ago", "Last pet seen30 min ago"], f"Tokyo browser: naive image times read in the server zone {cap}")
+    tab(page, "history")
+    titles = q(page, "[...r.querySelectorAll('.ev time')].map(t => t.title)")
+    want = (datetime.fromtimestamp(page.evaluate("Date.now()") / 1000, ZoneInfo(NY)) - timedelta(minutes=12)).strftime("%-m/%-d/%Y, %-I:%M:%S %p")
+    check(want in titles, f"Tokyo browser, server zone: history tooltip in New York time ({want!r})")
+    check(not errors, f"no console errors (tz Tokyo/server) {errors}")
+    ctx.close()
+
+    # browser in Tokyo, profile on local time: the same instants in Tokyo time (9 AM New York = 11 PM Tokyo)
+    ctx, page, errors = open_page(browser, 360, 780, f"variant=tzcase&tz={NY}&ltz=local", tz=TOKYO)
+    sv = settings_vals(page)
+    check(" 11:00 PM (" in sv.get("Next water change", "") and " 12:00 AM (" in sv.get("Next flush", ""),
+          f"Tokyo browser, local zone: converted {sv.get('Next water change')!r} / {sv.get('Next flush')!r}")
+    check(not errors, f"no console errors (tz Tokyo/local) {errors}")
+    ctx.close()
+
+    # 24-hour profile setting
+    ctx, page, errors = open_page(browser, 360, 780, "variant=tzcase&tf=24", tz=NY)
+    sv = settings_vals(page)
+    check(sv.get("Next water change", "").endswith(" 09:00 (in 18 h)"), f"24-hour format {sv.get('Next water change')!r}")
+    ctx.close()
+
+    # schedule_tz_fix: false, or a non-petkit entity: the timestamp is taken as real UTC (9:00 UTC = 4:00 AM New York)
+    for query, label in [("variant=tzcase&schedfix=0", "schedule_tz_fix: false"), ("variant=tzcase,notpetkit", "non-petkit entity")]:
+        ctx, page, errors = open_page(browser, 360, 780, query, tz=NY)
+        sv = settings_vals(page)
+        check(sv.get("Next water change", "").endswith(" 4:00 AM (in 13 h)"), f"{label}: no reinterpretation {sv.get('Next water change')!r}")
         ctx.close()
 
     browser.close()

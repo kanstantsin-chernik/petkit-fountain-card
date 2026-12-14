@@ -9,7 +9,7 @@
  * MIT licensed; see README for credits.
  */
 
-const VERSION = '1.0.0';
+const VERSION = '1.0.1';
 const TAG = 'open-petkit-fountain-card';
 const DOMAIN = 'petkit';
 
@@ -69,12 +69,63 @@ const dur = (ms) => {
   return `${fmtNum(s / 3600)} h`;
 };
 
-const tsOf = (so) => {
-  const t = Date.parse(so?.state);
+/*
+ * Time zones. Home Assistant sends aware timestamps (ISO with an offset); a naive one (no offset,
+ * e.g. an image entity's last update) is the server's wall clock, so it is read in the server's
+ * time zone (`hass.config.time_zone`), not the browser's. Absolute times are shown in the zone picked
+ * in the user's profile: `hass.locale.time_zone` `server` -> the server's, otherwise the browser's.
+ */
+const _dtf = new Map();
+const tzParts = (t, tz) => {
+  let f = _dtf.get(tz);
+  if (!f) {
+    f = new Intl.DateTimeFormat('en-US', { timeZone: tz, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric' });
+    _dtf.set(tz, f);
+  }
+  const p = {};
+  for (const { type, value } of f.formatToParts(new Date(t))) p[type] = Number(value);
+  return p;
+};
+
+/** Offset of `tz` from UTC at instant `t`, in ms (browser zone when `tz` is empty). */
+const tzOffset = (t, tz) => {
+  if (!tz) return -new Date(t).getTimezoneOffset() * 60000;
+  const p = tzParts(t, tz);
+  return Date.UTC(p.year, p.month - 1, p.day, p.hour % 24, p.minute, p.second) - Math.floor(t / 1000) * 1000;
+};
+
+/** Epoch ms of a wall-clock time in `tz` (month 0-based); browser zone when `tz` is empty or unknown. */
+const wallToEpoch = (y, mo, d, h, mi, s, ms, tz) => {
+  const g = Date.UTC(y, mo, d, h, mi, s, ms);
+  try {
+    const t = g - tzOffset(g, tz);
+    return g - tzOffset(t, tz); // second pass lands on the right side of a DST change
+  } catch (e) {
+    return new Date(y, mo, d, h, mi, s, ms).getTime();
+  }
+};
+
+const NAIVE_TS = /^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})(?::(\d{2})(?:\.(\d{1,3})\d*)?)?$/;
+
+/** A state or attribute timestamp -> epoch ms or null; naive values are wall-clock times in `tz`. */
+const parseTs = (v, tz) => {
+  if (typeof v !== 'string') return null;
+  const m = NAIVE_TS.exec(v.trim());
+  if (m) return wallToEpoch(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +(m[6] || 0), +((m[7] || '0') + '00').slice(0, 3), tz);
+  const t = Date.parse(v);
   return Number.isFinite(t) ? t : null;
 };
 
-const startOfToday = () => {
+/** Midnight today in `tz`, as epoch ms. */
+const startOfToday = (tz) => {
+  try {
+    if (tz) {
+      const p = tzParts(Date.now(), tz);
+      return wallToEpoch(p.year, p.month - 1, p.day, 0, 0, 0, 0, tz);
+    }
+  } catch (e) {
+    /* unknown zone: fall through to the browser's */
+  }
   const d = new Date();
   d.setHours(0, 0, 0, 0);
   return d.getTime();
@@ -323,6 +374,56 @@ class OpenPetkitFountainCard extends HTMLElement {
     return this._s(this._eid(key));
   }
 
+  /* ---------------------------------------------------------------- time */
+
+  /** The server's time zone: where naive timestamps and the fountain's own day come from. */
+  _serverTz() {
+    return this._hass?.config?.time_zone || undefined;
+  }
+
+  /** The zone absolute times are shown in, per the user's profile (server or browser). */
+  _viewTz() {
+    return this._hass?.locale?.time_zone === 'server' ? this._serverTz() : undefined;
+  }
+
+  _ts(so) {
+    return parseTs(so?.state, this._serverTz());
+  }
+
+  /**
+   * Next water change / flush. The petkit integration (up to at least 1.30.0) parses PetKit's local
+   * "YYYY/MM/DD HH:MM" schedule and labels it UTC, so 9:00 in New York arrives as 09:00+00:00. Read
+   * those wall-clock digits in the server's time zone (what the integration hands PetKit as the
+   * account zone by default). Only for entities of the petkit platform; `schedule_tz_fix: false`
+   * turns it off once the integration sends real UTC.
+   */
+  _schedTs(key) {
+    const so = this._k(key);
+    const t = this._ts(so);
+    if (t == null || this._config.schedule_tz_fix === false) return t;
+    if (this._hass.entities?.[so.entity_id]?.platform !== DOMAIN) return t;
+    if (!/(?:Z|[+-]00:?00)$/.test(String(so.state).trim())) return t;
+    const d = new Date(t);
+    return wallToEpoch(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), d.getUTCHours(), d.getUTCMinutes(), d.getUTCSeconds(), 0, this._serverTz());
+  }
+
+  _hour12() {
+    const f = this._hass?.locale?.time_format;
+    return f === '12' ? true : f === '24' ? false : undefined;
+  }
+
+  _fmtTime(t, opts) {
+    const o = { ...opts, hour12: this._hour12() };
+    const tz = this._viewTz();
+    if (tz) o.timeZone = tz;
+    try {
+      return new Date(t).toLocaleString(undefined, o);
+    } catch (e) {
+      delete o.timeZone;
+      return new Date(t).toLocaleString(undefined, o);
+    }
+  }
+
   _fmt(so, state) {
     if (!so) return '';
     const st = state ?? so.state;
@@ -447,7 +548,7 @@ class OpenPetkitFountainCard extends HTMLElement {
       .map(({ eid, tk }) => {
         const so = this._s(eid);
         const pic = so?.attributes?.entity_picture;
-        const t = tsOf(so);
+        const t = this._ts(so);
         const label = IMAGE_LABEL[tk] || (so?.attributes?.friendly_name || '').replace(/^.*?(last )/i, 'Last ') || 'Event';
         return `<button class="shot" data-act="more" data-entity="${esc(eid)}" aria-label="${esc(label)}">
           ${pic && so.state !== 'unavailable' ? `<img src="${esc(this._url(pic))}" alt="${esc(label)}">` : '<span class="noimg"><ha-icon icon="mdi:image-off-outline"></ha-icon></span>'}
@@ -558,7 +659,7 @@ class OpenPetkitFountainCard extends HTMLElement {
     const bat = this._k('battery');
     if (this._k('device_status')?.state === 'online_battery') return { label: 'On battery', tone: 'warn', long: `On battery${isOk(bat) ? ` · ${bat.state}%` : ''}`, eid: this._eid('device_status') };
     if (isOn(this._k('dnd_state'))) return { label: 'Quiet hours', tone: 'off', long: 'Do not disturb', eid: this._eid('dnd_state') };
-    return { label: 'OK', tone: 'ready', long: 'All good', eid: this._eid('device_status') || water?.eid };
+    return { label: 'Ready', tone: 'ready', long: 'Ready', eid: this._eid('device_status') || water?.eid };
   }
 
   /** Drink events from the raw drink data sensor's `events` attribute (not kept by the recorder). */
@@ -837,7 +938,7 @@ class OpenPetkitFountainCard extends HTMLElement {
     const avg = this._k('drink_avg');
     const raw = this._k('raw_drink');
     if (!dc && !avg && !raw) return '';
-    const t0 = startOfToday();
+    const t0 = startOfToday(this._serverTz());
     const todays = this._rawDrinks().filter((e) => e.t >= t0);
     const per = new Map();
     for (const e of todays) if (!UNKNOWN_PET.has(e.pet.toLowerCase())) per.set(e.pet, (per.get(e.pet) || 0) + 1);
@@ -860,7 +961,7 @@ class OpenPetkitFountainCard extends HTMLElement {
     const lc = this._k('last_clean');
     const parts = [];
     if (isOk(tds)) parts.push(`${fmtNum(tds.state, 0)}${tds.attributes?.unit_of_measurement ? ` ${tds.attributes.unit_of_measurement}` : ''}`);
-    const lct = tsOf(lc);
+    const lct = this._ts(lc);
     if (lct) parts.push(`cleaned ${ago(lct)}`);
     if (!parts.length) return '';
     return `<button class="line" data-act="more" data-entity="${esc((isOk(tds) ? tds : lc).entity_id)}" data-row="quality">
@@ -868,8 +969,8 @@ class OpenPetkitFountainCard extends HTMLElement {
   }
 
   _scheduleLine() {
-    const nc = tsOf(this._k('next_change'));
-    const nf = tsOf(this._k('next_flush'));
+    const nc = this._schedTs('next_change');
+    const nf = this._schedTs('next_flush');
     const parts = [];
     if (nc) parts.push(`water change ${until(nc)}`);
     if (nf) parts.push(`flush ${until(nf)}`);
@@ -896,7 +997,7 @@ class OpenPetkitFountainCard extends HTMLElement {
       .map(
         (e) => `<div class="ev ${e.tone || ''}"><ha-icon icon="${e.icon}"></ha-icon>
           <span class="ev-main">${esc(e.label)}${e.sub ? `<span class="muted"> · ${esc(e.sub)}</span>` : ''}</span>
-          <time title="${esc(new Date(e.t).toLocaleString())}">${esc(ago(e.t))}</time></div>`,
+          <time title="${esc(this._fmtTime(e.t))}">${esc(ago(e.t))}</time></div>`,
       )
       .join('');
     return `
@@ -942,8 +1043,8 @@ class OpenPetkitFountainCard extends HTMLElement {
       );
     const head = (t) => rows.push(`<div class="gh">${t}</div>`);
     const when = (key) => {
-      const t = tsOf(this._k(key));
-      return t ? `${new Date(t).toLocaleString(undefined, { weekday: 'short', hour: 'numeric', minute: '2-digit' })} (${until(t)})` : '';
+      const t = this._schedTs(key);
+      return t ? `${this._fmtTime(t, { weekday: 'short', hour: 'numeric', minute: '2-digit' })} (${until(t)})` : '';
     };
 
     head('Water');
@@ -1164,7 +1265,7 @@ class OpenPetkitFountainCard extends HTMLElement {
     }
     const lc = ser('last_clean');
     for (let i = 1; i < lc.length; i++) {
-      const t = Date.parse(lc[i][1]);
+      const t = parseTs(lc[i][1], this._serverTz());
       if (Number.isFinite(t) && t > start) push({ t, cat: 'water', icon: 'mdi:spray-bottle', tone: 'ok', label: 'Cleaned' });
     }
 

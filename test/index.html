@@ -57,9 +57,22 @@
   if (q.get('theme') === 'dark') document.body.classList.add('dark');
   const fixture = await (await fetch('fixture.json')).json();
   const NOW = Date.now();
-  // '@HH:MM' -> next local occurrence, '@-N' -> N minutes ago, '@+N' -> in N minutes
+  // The server's time zone (hass.config.time_zone): ?tz=, default the browser's (a typical home setup).
+  const SERVER_TZ = q.get('tz') || Intl.DateTimeFormat().resolvedOptions().timeZone;
+  // Wall-clock fields of instant t in the server's zone, as 'YYYY-MM-DDTHH:MM:SS'.
+  const serverWall = (t) => {
+    const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: SERVER_TZ, hourCycle: 'h23', year: 'numeric', month: '2-digit',
+      day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' }).formatToParts(new Date(t)).map((x) => [x.type, x.value]));
+    return `${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}:${p.second}`;
+  };
+  // '@HH:MM' -> next local occurrence, '@-N' -> N minutes ago, '@+N' -> in N minutes (aware UTC ISO);
+  // '@N-N' -> N minutes ago as a naive server wall-clock time (like the petkit image entities);
+  // '@P+N' -> in N minutes (rounded to the minute) the way petkit <= 1.30.0 sends schedules: the
+  //           server-zone wall clock labelled +00:00.
   const when = (v) => {
     if (typeof v !== 'string' || !v.startsWith('@')) return v;
+    if (v.startsWith('@N-')) return serverWall(NOW - Number(v.slice(3)) * 60e3);
+    if (v.startsWith('@P+')) return `${serverWall(Math.round((NOW + Number(v.slice(3)) * 60e3) / 60e3) * 60e3).slice(0, 16)}:00+00:00`;
     if (v.startsWith('@-')) return new Date(NOW - Number(v.slice(2)) * 60e3).toISOString();
     if (v.startsWith('@+')) return new Date(NOW + Number(v.slice(2)) * 60e3).toISOString();
     const [hh, mm] = v.slice(1).split(':').map(Number);
@@ -122,6 +135,17 @@
   if (variant.has('nocam')) drop(`camera.${P}`, `image.${P}_last_drink_event`, `image.${P}_last_pet_detect_event`);
   if (variant.has('camonly')) drop(`image.${P}_last_drink_event`, `image.${P}_last_pet_detect_event`);
   if (variant.has('camna')) set(`camera.${P}`, 'unavailable');
+  if (variant.has('tzcase')) {
+    // tomorrow (server zone) 09:00 / 10:00, as petkit sends them; one aware image time with a real offset
+    const d = serverWall(NOW + 86400e3).slice(0, 10);
+    set(`sensor.${P}_next_water_change`, `${d}T09:00:00+00:00`);
+    set(`sensor.${P}_next_flush`, `${d}T10:00:00+00:00`);
+    const t = NOW - 30 * 60e3;
+    const off = Math.round((Date.parse(serverWall(t) + 'Z') - Math.floor(t / 1000) * 1000) / 60e3);
+    const hh = String(Math.floor(Math.abs(off) / 60)).padStart(2, '0'), mm = String(Math.abs(off) % 60).padStart(2, '0');
+    set(`image.${P}_last_pet_detect_event`, `${serverWall(t)}${off < 0 ? '-' : '+'}${hh}:${mm}`);
+  }
+  if (variant.has('notpetkit')) entities[`sensor.${P}_next_water_change`] = { ...entities[`sensor.${P}_next_water_change`], platform: 'template' };
   if (variant.has('empty')) for (const e of Object.keys(entities)) if (entities[e].device_id === fixture.device_id) drop(e);
 
   const calls = (window.__calls = []);
@@ -132,8 +156,8 @@
   const hass = {
     states, entities, devices,
     language: 'en',
-    locale: { language: 'en' },
-    config: { unit_system: { length: 'km' } },
+    locale: { language: 'en', time_zone: q.get('ltz') || 'local', time_format: q.get('tf') || 'language' },
+    config: { unit_system: { length: 'km' }, time_zone: SERVER_TZ },
     themes: { darkMode: document.body.classList.contains('dark') },
     user: { is_admin: true, name: 'test' },
     services: { button: { press: {} }, select: { select_option: {} }, number: { set_value: {} }, switch: { turn_on: {}, turn_off: {} } },
@@ -204,6 +228,7 @@
   }
   if (q.get('cfg') === 'bad') cfg.device_id = 'no-such-device';
   if (q.get('image')) cfg.image = q.get('image');
+  if (q.get('schedfix') === '0') cfg.schedule_tz_fix = false;
   card.setConfig(cfg);
   card.hass = hass;
   window.__ready = true;
